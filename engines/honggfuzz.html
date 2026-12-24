@@ -7,15 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Honggfuzz &mdash; PASTIS 0.2 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5349f25f" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=0fc419ee" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=10f1778b"></script>
-      <script src="../_static/doctools.js?v=9bcbadda"></script>
-      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -115,7 +115,7 @@ environment variable. Honggfuzz thus has to be installed beforehand.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>binutils-dev<span class="w"> </span>libunwind-dev<span class="w"> </span>-y
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>engines/pastis-honggfuzz/patches
 $<span class="w"> </span>./make_hf.sh
-$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;export HFUZZ_PATH=</span><span class="nv">$PWD</span><span class="s2">/honggfuzz-5a504b49&quot;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.profile
+$<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export HFUZZ_PATH=</span><span class="nv">$PWD</span><span class="s2">/honggfuzz-5a504b49"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.profile
 </pre></div>
 </div>
 <p>The only tricky part is the export of the honggfuzz directory as environment variable to make

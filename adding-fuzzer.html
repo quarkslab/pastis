@@ -7,15 +7,15 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adding a Fuzzer &mdash; PASTIS 0.2 documentation</title>
-      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5349f25f" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=0fc419ee" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=10f1778b"></script>
-      <script src="_static/doctools.js?v=9bcbadda"></script>
-      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -153,19 +153,19 @@ any pre-processing that it considers useful.</p></li>
     <span class="k">pass</span> <span class="c1"># commencer la campagne</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">seed_received</span><span class="p">(</span><span class="n">typ</span><span class="p">:</span> <span class="n">SeedType</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">):</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[SEED] </span><span class="si">{</span><span class="w"> </span><span class="n">seed</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="w"> </span><span class="n">typ</span><span class="si">}</span><span class="s2"> )&quot;</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[SEED] </span><span class="si">{</span><span class="w"> </span><span class="n">seed</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="w"> </span><span class="n">typ</span><span class="si">}</span><span class="s2"> )"</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">stop_received</span><span class="p">():</span>
-    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[STOP]&quot;</span><span class="p">)</span>
+    <span class="n">logging</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[STOP]"</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">agent</span> <span class="o">=</span> <span class="n">ClientAgent</span><span class="p">()</span>
     <span class="n">agent</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span> <span class="c1"># default is localhost:5555</span>
     <span class="n">agent</span><span class="o">.</span><span class="n">register_start_callback</span><span class="p">(</span><span class="n">start_received</span><span class="p">)</span>
     <span class="n">agent</span><span class="o">.</span><span class="n">register_seed_callback</span><span class="p">(</span><span class="n">seed_received</span><span class="p">)</span>
     <span class="n">agent</span><span class="o">.</span><span class="n">register_stop_callback</span><span class="p">(</span><span class="n">stop_received</span><span class="p">)</span>
     <span class="n">agent</span><span class="o">.</span><span class="n">start</span><span class="p">()</span> <span class="c1"># start reception thread</span>
-    <span class="n">agent</span><span class="o">.</span><span class="n">send_hello</span><span class="p">([(</span><span class="n">FuzzingEngine</span><span class="o">.</span><span class="n">TRITON</span><span class="p">,</span> <span class="s2">&quot;v0.8&quot;</span><span class="p">)])</span>
+    <span class="n">agent</span><span class="o">.</span><span class="n">send_hello</span><span class="p">([(</span><span class="n">FuzzingEngine</span><span class="o">.</span><span class="n">TRITON</span><span class="p">,</span> <span class="s2">"v0.8"</span><span class="p">)])</span>
 </pre></div>
 </div>
 <div class="admonition warning">
@@ -183,7 +183,7 @@ is suitable for the engine. The broker is then designed with an “add-on” mec
 to provide the broker with a <code class="docutils literal notranslate"><span class="pre">FuzzingEngineDescriptor</span></code> object. The following figure summarizes
 the handshake process between a client and the broker.</p>
 <figure class="align-center">
-<a class="reference internal image-reference" href="_images/adding-fuzzer-overview.png"><img alt="Loading of a Fuzzing Engine descriptor" src="_images/adding-fuzzer-overview.png" style="width: 880.0px; height: 327.0px;" />
+<a class="reference internal image-reference" href="_images/adding-fuzzer-overview.png"><img alt="Loading of a Fuzzing Engine descriptor" height="327" src="_images/adding-fuzzer-overview.png" width="880" />
 </a>
 </figure>
 <p>As shown in the figure, when a fuzzer connects to the broker, it should advertise one or multiple
